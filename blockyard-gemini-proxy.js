@@ -44,7 +44,7 @@ router.post('/api/blockyard-ai-code', async (req, res) => {
     '', 'BLOCKYARD BLOCKS, ITEMS, AND RECIPES:', codeList,
     '', 'BLOCKYARD JAVASCRIPT API:', apiReference,
     '', 'USER REQUEST:', prompt
-  ].join('\\n');
+  ].join('\n');
 
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 25_000);
@@ -64,8 +64,8 @@ router.post('/api/blockyard-ai-code', async (req, res) => {
       return res.status(upstream.status >= 500 ? 502 : upstream.status).json({ error: detail });
     }
     let code = (payload?.candidates?.[0]?.content?.parts || [])
-      .map(part => typeof part.text === 'string' ? part.text : '').join('\\n').trim();
-    code = code.replace(/^```(?:javascript|js)?\\s*/i, '').replace(/\\s*```\\s*$/, '').trim();
+      .map(part => typeof part.text === 'string' ? part.text : '').join('\n').trim();
+    code = code.replace(/^```(?:javascript|js)?\s*/i, '').replace(/\s*```\s*$/, '').trim();
     if (!code) return res.status(502).json({ error: 'Gemini returned an empty response. Try a more specific build request.' });
     if (code.length > 16_000) code = code.slice(0, 16_000);
     return res.json({ code, model });
